@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ReallyLittle macOS Desktop</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="desktop" id="desktop" aria-label="macOS inspired desktop emulator">
+      <header class="menu-bar" aria-label="Menu bar">
+        <div class="menu-left">
+          <button class="menu-apple" aria-label="Apple menu"></button>
+          <button class="menu-item active-app" data-app-label>Finder</button>
+          <button class="menu-item">File</button>
+          <button class="menu-item">Edit</button>
+          <button class="menu-item">View</button>
+          <button class="menu-item">Go</button>
+          <button class="menu-item">Window</button>
+          <button class="menu-item">Help</button>
+        </div>
+        <div class="menu-right">
+          <span class="status-pill">􀊫 Wi‑Fi</span>
+          <span class="status-pill">100%</span>
+          <time id="clock" aria-live="polite">Sat May 16 10:09</time>
+        </div>
+      </header>
+
+      <main class="workspace" aria-label="Desktop workspace">
+        <section class="widget welcome-card" aria-labelledby="welcome-heading">
+          <span class="eyebrow">ReallyLittle OS</span>
+          <h1 id="welcome-heading">macOS desktop emulator</h1>
+          <p>
+            Launch apps from the Dock, drag windows around, use traffic-light controls,
+            and enjoy a tiny desktop built with plain HTML, CSS, and JavaScript.
+          </p>
+          <div class="quick-actions">
+            <button class="glass-button" data-open="finder">Open Finder</button>
+            <button class="glass-button" data-open="notes">Write a Note</button>
+            <button class="glass-button" data-open="terminal">Run Terminal</button>
+          </div>
+        </section>
+
+        <button class="desktop-icon" data-open="finder" style="--x: 30px; --y: 90px" aria-label="Open Projects folder">
+          <span class="icon folder-icon"></span>
+          <span>Projects</span>
+        </button>
+        <button class="desktop-icon" data-open="photos" style="--x: 30px; --y: 190px" aria-label="Open Photos app">
+          <span class="icon photo-icon"></span>
+          <span>Photos</span>
+        </button>
+        <button class="desktop-icon" data-open="notes" style="--x: 30px; --y: 290px" aria-label="Open Notes app">
+          <span class="icon notes-icon"></span>
+          <span>Notes</span>
+        </button>
+
+        <section class="window active" data-app="finder" style="--left: 17vw; --top: 13vh; --width: 590px; --height: 390px" aria-label="Finder window">
+          <div class="titlebar">
+            <div class="traffic-lights">
+              <button class="traffic close" title="Close" data-close></button>
+              <button class="traffic minimize" title="Minimize" data-minimize></button>
+              <button class="traffic zoom" title="Zoom" data-zoom></button>
+            </div>
+            <strong>Finder</strong>
+          </div>
+          <div class="finder-layout window-body">
+            <aside class="sidebar">
+              <span class="sidebar-title">Favorites</span>
+              <button class="sidebar-item selected">􀈕 Recents</button>
+              <button class="sidebar-item">􀈖 Desktop</button>
+              <button class="sidebar-item">􀈙 Documents</button>
+              <button class="sidebar-item">􀉉 Downloads</button>
+            </aside>
+            <div class="finder-content">
+              <div class="finder-toolbar">
+                <span>ReallyLittle</span>
+                <input type="search" placeholder="Search" aria-label="Search Finder" />
+              </div>
+              <div class="file-grid">
+                <button class="file-card"><span class="icon folder-icon"></span><strong>Game Ideas</strong><small>12 items</small></button>
+                <button class="file-card"><span class="icon code-icon"></span><strong>Prototype.app</strong><small>Today</small></button>
+                <button class="file-card"><span class="icon notes-icon"></span><strong>Learning.md</strong><small>Yesterday</small></button>
+                <button class="file-card"><span class="icon photo-icon"></span><strong>Pixel Art</strong><small>43 photos</small></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="window" data-app="notes" style="--left: 42vw; --top: 18vh; --width: 430px; --height: 390px" aria-label="Notes window">
+          <div class="titlebar">
+            <div class="traffic-lights">
+              <button class="traffic close" title="Close" data-close></button>
+              <button class="traffic minimize" title="Minimize" data-minimize></button>
+              <button class="traffic zoom" title="Zoom" data-zoom></button>
+            </div>
+            <strong>Notes</strong>
+          </div>
+          <div class="window-body notes-body">
+            <h2>Build log</h2>
+            <textarea aria-label="Editable note">Today I built a little macOS-inspired desktop. Next: add more apps, keyboard shortcuts, and saveable layouts.</textarea>
+          </div>
+        </section>
+
+        <section class="window" data-app="terminal" style="--left: 24vw; --top: 47vh; --width: 560px; --height: 300px" aria-label="Terminal window">
+          <div class="titlebar terminal-titlebar">
+            <div class="traffic-lights">
+              <button class="traffic close" title="Close" data-close></button>
+              <button class="traffic minimize" title="Minimize" data-minimize></button>
+              <button class="traffic zoom" title="Zoom" data-zoom></button>
+            </div>
+            <strong>Terminal — zsh</strong>
+          </div>
+          <div class="window-body terminal-body">
+            <p>ReallyLittle@desktop ~ % <span class="typed">open /Applications/Fun.app</span></p>
+            <p>Launching imagination engine...</p>
+            <p>Ready. Type into Notes or drag a window to keep exploring.</p>
+            <p class="prompt">ReallyLittle@desktop ~ % <span class="cursor"></span></p>
+          </div>
+        </section>
+
+        <section class="window" data-app="photos" style="--left: 50vw; --top: 14vh; --width: 410px; --height: 360px" aria-label="Photos window">
+          <div class="titlebar">
+            <div class="traffic-lights">
+              <button class="traffic close" title="Close" data-close></button>
+              <button class="traffic minimize" title="Minimize" data-minimize></button>
+              <button class="traffic zoom" title="Zoom" data-zoom></button>
+            </div>
+            <strong>Photos</strong>
+          </div>
+          <div class="window-body photos-body">
+            <div class="photo-tile large"></div>
+            <div class="photo-tile warm"></div>
+            <div class="photo-tile cool"></div>
+            <div class="photo-tile neon"></div>
+          </div>
+        </section>
+      </main>
+
+      <nav class="dock" aria-label="Dock">
+        <button data-open="finder" class="dock-item running" aria-label="Finder"><span class="icon finder-face"></span></button>
+        <button data-open="notes" class="dock-item" aria-label="Notes"><span class="icon notes-icon"></span></button>
+        <button data-open="terminal" class="dock-item" aria-label="Terminal"><span class="icon terminal-icon"></span></button>
+        <button data-open="photos" class="dock-item" aria-label="Photos"><span class="icon photo-icon"></span></button>
+      </nav>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
